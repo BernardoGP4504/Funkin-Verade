@@ -9,7 +9,8 @@ class AppleZoomTransition extends flixel.FlxSubState
 	static var __customCamInitialized:Bool = false;
 
 	var __data:TransitionData;
-	var trans:FlxSprite;
+	static var trans:FlxSprite;
+	var transFinished:Bool = false;
 
 	public function new(data:TransitionData, transIn:Bool)
 	{
@@ -34,16 +35,41 @@ class AppleZoomTransition extends flixel.FlxSubState
 	override function create()
 	{
 		super.create();
+		if (__data.cameraMode != NEW) camera.stopFX();
+		FlxG.signals.preGameReset.add(() -> 
+		{ // Game reset fix
+			remove(trans)/* .destroy() */;
+			trans = null;
+		});
+
+		if (trans != null)
+		{
+			trace("recycled trans");
+			trans.revive(); add(trans);
+			doTransition();
+			return;
+		}
 
 		trans = new FlxSprite();
 		trans.frames = Paths.getSparrowAtlas('transitions/appleTrans');
 		trans.animation.addByPrefix('trans', 'bizarro da silva', 30, false);
-		trans.setGraphicSize(FlxG.width, FlxG.height); trans.updateHitbox();
+		trans.setGraphicSize(FlxG.width * 1.1, FlxG.height * 1.1); trans.updateHitbox();
 		trans.screenCenter();
 		trans.scrollFactor.set();
-		add(trans);
+		trans.antialiasing = ClientPrefs.data.antialiasing;
 
+		add(trans);
+		doTransition();
+	}
+
+	function doTransition()
+	{
 		trans.animation.play('trans', true, transIn);
-		trans.animation.onFinish.addOnce((_) -> closeCallback());
+		trans.animation.onFinish.addOnce((_) -> 
+		{
+			remove(trans, true); trans.kill();
+			if (!transIn) camera.fade(0.001);
+			closeCallback();
+		});
 	}
 }

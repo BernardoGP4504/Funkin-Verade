@@ -133,7 +133,7 @@ class MusicBeatState extends flixel.addons.transition.FlxTransitionableState
 
 	override function transitionIn()
 	{
-		var cls:Class<FlxSubState> = cast Type.resolveClass(customTransClass);
+		final cls:Class<FlxSubState> = cast Type.resolveClass(customTransClass);
 		if (cls == null && hasTransIn) // Uses the TILE or FADE transition (base FlxTransitionableState transitions)
 		{
 			super.transitionIn();
@@ -153,14 +153,14 @@ class MusicBeatState extends flixel.addons.transition.FlxTransitionableState
 			return;
 		}
 
-		var trans:FlxSubState = Type.createInstance(cls, [transIn, true]);
+		final trans:FlxSubState = Type.createInstance(cls, [transIn, true]);
 		trans.closeCallback = finishTransIn;
 		openSubState(trans);
 	}
 	
 	override function transitionOut(?OnExit:Void->Void)
 	{
-		var cls:Class<FlxSubState> = cast Type.resolveClass(customTransClass);
+		final cls:Class<FlxSubState> = cast Type.resolveClass(customTransClass);
 		if (cls == null && hasTransOut) // Uses the TILE or FADE transition (base FlxTransitionableState transitions)
 		{
 			super.transitionOut(OnExit);
@@ -174,13 +174,16 @@ class MusicBeatState extends flixel.addons.transition.FlxTransitionableState
 			return;
 		}
 
-		var trans:FlxSubState = Type.createInstance(cls, [transOut, false]);
+		final trans:FlxSubState = Type.createInstance(cls, [transOut, false]);
 		trans.closeCallback = finishTransOut;
 		openSubState(trans);
 	}
 
 	override function startOutro(onOutroComplete:() -> Void)
 	{
+		if (_exiting) return;
+
+		_exiting = true;
 		transitionOut(onOutroComplete);
 			
 		if (FlxTransitionableState.skipNextTransOut)

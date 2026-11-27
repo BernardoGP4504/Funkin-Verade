@@ -1,16 +1,16 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TextureAtlas imagePath="transição.png">
 	<!-- Created with Adobe Animate version 22.0.3.179 -->
 	<!-- http://www.adobe.com/products/animate.html -->
-	<SubTexture name="bizarro da silva0000" x="2" y="2" width="1280" height="720"/>
-	<SubTexture name="bizarro da silva0001" x="1284" y="2" width="1280" height="720"/>
-	<SubTexture name="bizarro da silva0002" x="2566" y="2" width="1280" height="720"/>
-	<SubTexture name="bizarro da silva0003" x="2" y="724" width="1280" height="720"/>
-	<SubTexture name="bizarro da silva0004" x="1284" y="724" width="1280" height="720"/>
-	<SubTexture name="bizarro da silva0005" x="2566" y="724" width="1280" height="720"/>
-	<SubTexture name="bizarro da silva0006" x="2" y="1446" width="1280" height="720"/>
-	<SubTexture name="bizarro da silva0007" x="1284" y="1446" width="1280" height="720"/>
-	<SubTexture name="bizarro da silva0008" x="2566" y="1446" width="1280" height="720"/>
-	<SubTexture name="bizarro da silva0009" x="2" y="2168" width="1280" height="720"/>
-	<SubTexture name="bizarro da silva0010" x="1284" y="2168" width="1280" height="720"/>
+	<SubTexture name="bizarro da silva0000" x="1" y="1" width="448" height="252"/>
+	<SubTexture name="bizarro da silva0001" x="449" y="1" width="448" height="252"/>
+	<SubTexture name="bizarro da silva0002" x="898" y="1" width="448" height="252"/>
+	<SubTexture name="bizarro da silva0003" x="1" y="253" width="448" height="252"/>
+	<SubTexture name="bizarro da silva0004" x="449" y="253" width="448" height="252"/>
+	<SubTexture name="bizarro da silva0005" x="898" y="253" width="448" height="252"/>
+	<SubTexture name="bizarro da silva0006" x="1" y="506" width="448" height="252"/>
+	<SubTexture name="bizarro da silva0007" x="449" y="506" width="448" height="252"/>
+	<SubTexture name="bizarro da silva0008" x="898" y="506" width="448" height="252"/>
+	<SubTexture name="bizarro da silva0009" x="1" y="759" width="448" height="252"/>
+	<SubTexture name="bizarro da silva0010" x="449" y="759" width="448" height="252"/>
 </TextureAtlas>
