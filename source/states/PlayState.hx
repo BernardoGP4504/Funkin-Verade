@@ -23,10 +23,11 @@ import haxe.Json;
 
 import cutscenes.DialogueBoxPsych;
 
-import states.StoryMenuState;
-import states.FreeplayState;
+#if !DEMO import states.StoryMenuState; #end
+#if EDITORS_ALLOWED
 import states.editors.ChartingState;
 import states.editors.CharacterEditorState;
+#end
 
 import substates.GameOverSubstate;
 
@@ -2427,7 +2428,6 @@ class PlayState extends MusicBeatState
 					canResync = false;
 					FlxG.switchState(() -> new StoryMenuState());
 
-					// if ()
 					if(!ClientPrefs.getGameplaySetting('practice') && !ClientPrefs.getGameplaySetting('botplay')) {
 						StoryMenuState.weekCompleted.set(WeekData.weeksList[storyWeek], true);
 						Highscore.saveWeekScore(WeekData.getWeekFileName(), campaignScore, storyDifficulty);
@@ -2462,7 +2462,7 @@ class PlayState extends MusicBeatState
 				#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
 
 				canResync = false;
-				FlxG.switchState(() -> new FreeplayState());
+				FlxG.switchState(() -> new states.FreeplayState());
 				CoolUtil.playMenuSongForce();
 
 				changedDifficulty = false;
@@ -2471,7 +2471,7 @@ class PlayState extends MusicBeatState
 			#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end
 			canResync = false;
 
-			FlxG.switchState(() -> new MainMenuState());
+			FlxG.switchState(MainMenuState.new);
 			changedDifficulty = false;
 			#end
 			transitioning = true;

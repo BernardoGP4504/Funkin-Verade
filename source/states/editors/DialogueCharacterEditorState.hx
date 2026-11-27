@@ -1,5 +1,6 @@
 package states.editors;
 
+#if EDITORS_ALLOWED
 import openfl.net.FileReference;
 import openfl.events.Event;
 import openfl.events.IOErrorEvent;
@@ -747,3 +748,4 @@ class DialogueCharacterEditorState extends MusicBeatState implements PsychUIEven
 		return text;
 	}
 }
+#end

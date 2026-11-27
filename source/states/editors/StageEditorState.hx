@@ -1,5 +1,6 @@
 package states.editors;
 
+#if EDITORS_ALLOWED
 import backend.StageData;
 import backend.PsychCamera;
 import objects.Character;
@@ -2394,3 +2395,4 @@ class StageEditorAnimationSubstate extends MusicBeatSubstate {
 		}
 	}
 }
+#end

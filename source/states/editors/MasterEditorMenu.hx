@@ -1,5 +1,6 @@
 package states.editors;
 
+#if EDITORS_ALLOWED
 import backend.WeekData;
 
 class MasterEditorMenu extends flixel.FlxSubState
@@ -148,8 +149,9 @@ class MasterEditorMenu extends flixel.FlxSubState
 		}
 		blockInput = true;
 
-		FreeplayState.destroyFreeplayVocals();
+		#if !DEMO FreeplayState.destroyFreeplayVocals(); #end
 		FlxG.mouse.visible = true;
 		FlxG.switchState(state);
 	}
 }
+#end

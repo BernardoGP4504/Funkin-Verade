@@ -118,18 +118,15 @@ class GameOverSubstate extends MusicBeatSubstate
 		PlayState.seenCutscene = false;
 		PlayState.chartingMode = false;
 
+		Mods.loadTopMod();
 		#if !DEMO
 		if (PlayState.isStoryMode)
-		{
-			Mods.loadTopMod();
 			FlxG.switchState(() -> new states.StoryMenuState());
-		}
 		else
 			FlxG.switchState(() -> new states.FreeplayState());
 		CoolUtil.playMenuSong();
 		#else
-		Mods.loadTopMod();
-		FlxG.switchState(() -> new states.MainMenuState());
+		FlxG.switchState(states.MainMenuState.new);
 		#end
 	}
 

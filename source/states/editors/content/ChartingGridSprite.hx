@@ -1,5 +1,6 @@
 package states.editors.content;
 
+#if EDITORS_ALLOWED
 import flixel.addons.display.FlxGridOverlay;
 
 // Laggier than a single sprite for the grid, but this is to avoid having to re-create the sprite constantly
@@ -133,3 +134,4 @@ class ChartingGridSprite extends FlxSprite
 		updateStripes();
 	}
 }
+#end

@@ -1,5 +1,6 @@
 package states;
 
+#if !DEMO
 import backend.WeekData;
 import backend.Highscore;
 import backend.Song;
@@ -68,9 +69,13 @@ class FreeplayState extends MusicBeatState
 			FlxG.switchState(function() 
 			{
 				return new ErrorState(
+					#if EDITORS_ALLOWED
 					"No weeks were found!!\nPress ACCEPT to use the Week Editor Menu | Press BACK to back out.",
 					() -> FlxG.switchState(() -> new states.editors.WeekEditorState()),
-					() -> FlxG.switchState(() -> new MainMenuState())
+					#else
+					"No weeks were found!!\nPress ACCEPT to back out.",
+					#end
+					() -> FlxG.switchState(MainMenuState.new)
 				);
 			});
 			return;
@@ -605,6 +610,7 @@ class FreeplayState extends MusicBeatState
 		if (!stopMusicPlay) CoolUtil.playMenuSong();
 	}	
 }
+#end
 
 class SongMetadata
 {

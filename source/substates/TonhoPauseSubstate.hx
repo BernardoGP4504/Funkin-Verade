@@ -63,10 +63,14 @@ class TonhoPauseSubstate extends MusicBeatSubstate
 				music.stop();
 				if (extraOptions.length > 0) extraOptions.resize(0);
 
+				Mods.loadTopMod();
 				#if DEMO
-				FlxG.switchState(() -> new states.MainMenuState());
+				FlxG.switchState(states.MainMenuState.new);
 				#else
-				FlxG.switchState(() -> new states.FreeplayState());
+				if (PlayState.isStoryMode)
+					FlxG.switchState(() -> new states.StoryMenuState());
+				else
+					FlxG.switchState(() -> new states.FreeplayState());
 				#end
 			}}
 		];

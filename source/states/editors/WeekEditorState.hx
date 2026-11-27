@@ -1,5 +1,6 @@
 package states.editors;
 
+#if EDITORS_ALLOWED
 import backend.WeekData;
 
 import openfl.utils.Assets;
@@ -755,3 +756,4 @@ class WeekEditorFreeplayState extends MusicBeatState implements PsychUIEventHand
 		super.update(elapsed);
 	}
 }
+#end

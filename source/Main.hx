@@ -48,6 +48,7 @@ import backend.Highscore;
 class Main extends Sprite
 {
 	public static var fpsVar:FPSCounter;
+	#if CHECK_FOR_UPDATES @:allow(states.OutdatedState) static var wentUpdateScreen:Bool = false; #end
 
 	public static function main():Void
 	{
@@ -126,9 +127,9 @@ class Main extends Sprite
 		#if VIDEOS_ALLOWED hxvlc.util.Handle.init(#if (hxvlc >= "1.8.0")  ['--no-lua'] #end); #end
 		#if ACHIEVEMENTS_ALLOWED Achievements.load(); #end
 
-		var updateWarn:Bool = false;
 		#if CHECK_FOR_UPDATES
-		if (ClientPrefs.data.checkForUpdates)
+		var updateWarn:Bool = false;
+		if (ClientPrefs.data.checkForUpdates && !wentUpdateScreen)
 		{
 			trace('[UPDATE CHECK] Checking...');
 			final version:String = lime.app.Application.current.meta['version'];
@@ -157,7 +158,7 @@ class Main extends Sprite
 		final trueInitialState:InitialState = states.editors.ChartingState;
 		#else
 		final initialState:InitialState = FlxG.save.data.flashing != null ? states.TitleState : () -> new states.FlashingState(states.TitleState);
-		final trueInitialState:InitialState = updateWarn ? () -> new states.OutdatedState(initialState) : initialState;
+		final trueInitialState:InitialState = #if CHECK_FOR_UPDATES updateWarn ? () -> new states.OutdatedState(initialState) : #end initialState;
 		#end
 		FlxTransitionableState.skipNextTransIn = true;
 		addChild(new FlxGame(0, 0, trueInitialState, 60, 60, true, FlxG.save.data.fullscreen));
@@ -171,7 +172,7 @@ class Main extends Sprite
 
 		FlxG.signals.gameResized.add((_, _) -> resizeFix()); // shader coords fix
 		FlxG.signals.preGameReset.add(() -> 
-		{
+		{ // "Cannot render destroyed graphic" fix
 			final tracked:Array<String> = Paths.localTrackedAssets.copy();
 			for (i in tracked)
 			{
@@ -183,7 +184,7 @@ class Main extends Sprite
 				FlxG.bitmap.remove(g);
 			}
 			tracked.resize(0);
-		}); // "Cannot render destroyed graphic" fix
+		});
 		FlxG.debugger.visibilityChanged.add(() -> fpsVar.offsetY = FlxG.debugger.visible ? 20 : 0); // Use FlxG.debugger.visibilityChanged.removeAll() if you don't want this offset behaviour
 
 		#if (linux || mac) // fix the app icon not showing up on the Linux Panel / Mac Dock
@@ -231,7 +232,7 @@ class Main extends Sprite
 	// Code was entirely made by sqirra-rng for their fnf engine named "Izzy Engine", big props to them!!!
 	// very cool person for real they don't get enough credit for their work
 	#if CRASH_HANDLER
-	function onCrash(e:UncaughtErrorEvent):Void
+	function onCrash(e:UncaughtErrorEvent)
 	{
 		var errMsg:String = "";
 		var callStack:Array<StackItem> = CallStack.exceptionStack(true);

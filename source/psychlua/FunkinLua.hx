@@ -24,8 +24,6 @@ import objects.NoteSplash;
 import objects.Character;
 
 import states.MainMenuState;
-import states.StoryMenuState;
-import states.FreeplayState;
 
 import substates.GameOverSubstate;
 
@@ -756,10 +754,14 @@ class FunkinLua {
 				FlxTransitionableState.skipNextTransOut = true;
 			}
 
+			#if !DEMO
 			if (PlayState.isStoryMode)
-				FlxG.switchState(new StoryMenuState());
+				FlxG.switchState(() -> new states.StoryMenuState());
 			else
-				FlxG.switchState(new FreeplayState());
+				FlxG.switchState(() -> new states.FreeplayState());
+			#else
+			FlxG.switchState(MainMenuState.new);
+			#end
 			CoolUtil.playMenuSongForce();
 
 			#if DISCORD_ALLOWED DiscordClient.resetClientID(); #end

@@ -1,5 +1,6 @@
 package states;
 
+#if !DEMO
 import backend.WeekData;
 import backend.Highscore;
 import backend.Song;
@@ -61,9 +62,19 @@ class StoryMenuState extends MusicBeatState
 		{
 			FlxTransitionableState.skipNextTransIn = true;
 			persistentUpdate = false;
-			FlxG.switchState(new states.ErrorState("NO WEEKS ADDED FOR STORY MODE\n\nPress ACCEPT to go to the Week Editor Menu.\nPress BACK to return to Main Menu.",
+			var msg:String = "NO WEEKS ADDED FOR STORY MODE";
+			#if EDITORS_ALLOWED
+			msg += "\n\nPress ACCEPT to go to the Week Editor Menu.\nPress BACK to return to Main Menu.";
+			#else
+			msg += "\n\nPress ACCEPT to return to Main Menu.";
+			#end
+			FlxG.switchState(new states.ErrorState(msg,
+				#if EDITORS_ALLOWED
 				function() FlxG.switchState(new states.editors.WeekEditorState()),
-				function() FlxG.switchState(new states.MainMenuState())));
+				function() FlxG.switchState(new states.MainMenuState())
+				#else
+				function() FlxG.switchState(new states.MainMenuState())
+				#end));
 			return;
 		}
 
@@ -489,3 +500,4 @@ class StoryMenuState extends MusicBeatState
 		#end
 	}
 }
+#end

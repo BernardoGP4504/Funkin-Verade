@@ -1,5 +1,6 @@
 package states.editors;
 
+#if EDITORS_ALLOWED
 import flixel.graphics.FlxGraphic;
 
 import flixel.util.FlxDestroyUtil;
@@ -1369,3 +1370,4 @@ class CharacterEditorState extends MusicBeatState implements PsychUIEventHandler
 		}
 	}
 }
+#end

@@ -1,5 +1,6 @@
 package states.editors;
 
+#if EDITORS_ALLOWED
 import openfl.net.FileReference;
 import openfl.events.Event;
 import openfl.events.IOErrorEvent;
@@ -375,3 +376,4 @@ class MenuCharacterEditorState extends MusicBeatState implements PsychUIEventHan
 		FlxG.log.error("Problem saving file");
 	}
 }
+#end

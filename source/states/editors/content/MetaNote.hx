@@ -1,5 +1,6 @@
 package states.editors.content;
 
+#if EDITORS_ALLOWED
 import objects.Note;
 import shaders.RGBPalette;
 import flixel.util.FlxDestroyUtil;
@@ -191,3 +192,4 @@ class EventMetaNote extends MetaNote
 		super.destroy();
 	}
 }
+#end

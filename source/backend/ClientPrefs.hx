@@ -177,7 +177,7 @@ class ClientPrefs {
 		if(Main.fpsVar != null)
 			Main.fpsVar.visible = data.showFPS;
 
-		#if (!html5 && !switch)
+		#if (!html5)
 		FlxG.autoPause = ClientPrefs.data.autoPause;
 
 		if(FlxG.save.data.framerate == null) {
@@ -234,8 +234,10 @@ class ClientPrefs {
 			reloadVolumeKeys();
 		}
 
+		#if !DEMO
 		if (FlxG.save.data.weekCompleted != null)
 			states.StoryMenuState.weekCompleted = FlxG.save.data.weekCompleted;
+		#end
 	}
 
 	inline public static function getGameplaySetting(name:String, defaultValue:Dynamic = null, ?customDefaultValue:Bool = false):Dynamic

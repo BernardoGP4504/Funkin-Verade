@@ -1,5 +1,6 @@
 package states.editors.content;
 
+#if EDITORS_ALLOWED
 import haxe.io.Path;
 import flixel.util.FlxDestroyUtil;
 import flash.net.FileFilter;
@@ -279,3 +280,4 @@ class PreloadListSubState extends MusicBeatSubstate implements PsychUIEvent
 		super.destroy();
 	}
 }
+#end

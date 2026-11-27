@@ -1,5 +1,6 @@
 package states.editors;
 
+#if EDITORS_ALLOWED
 import objects.Note;
 import objects.NoteSplash;
 import objects.StrumNote;
@@ -924,7 +925,6 @@ class NoteSplashEditorState extends MusicBeatState
     }
 }
 
-
 class NoteSplashEditorHelpSubState extends MusicBeatSubstate
 {
     public function new()
@@ -982,3 +982,4 @@ class NoteSplashEditorHelpSubState extends MusicBeatSubstate
             close();
     }
 }
+#end

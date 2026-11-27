@@ -1,5 +1,6 @@
 package states;
 
+#if CHECK_FOR_UPDATES
 import flixel.effects.FlxFlicker;
 import flixel.util.typeLimit.NextState.InitialState;
 
@@ -104,6 +105,7 @@ class OutdatedState extends flixel.FlxState
 		}
 
 		FlxFlicker.flicker(texts.members[curSelected], 1, 0.1, true, false, (_) -> FlxTimer.wait(0.5, () -> __getOut(0.2)));
+		Main.wentUpdateScreen = true;
 	}
 
 	inline function __getOut(hidingSpeed:Float)
@@ -112,3 +114,4 @@ class OutdatedState extends flixel.FlxState
 			t.alpha = a);
 	}
 }
+#end
