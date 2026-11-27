@@ -22,8 +22,8 @@ class TitleState extends MusicBeatState
 	final lerpSpeed:Float = 4.4;
 
 	var credCam:FlxCamera;
-	var credGroup:FlxGroup = new FlxGroup();
-	var textGroup:FlxGroup = new FlxGroup();
+	var credGroup:FlxTypedGroup<FlxSprite> = new FlxTypedGroup<FlxSprite>();
+	var textGroup:FlxTypedGroup<FlxText> = new FlxTypedGroup<FlxText>();
 	var curWacky:Array<String> = [];
 
 	override function create()
@@ -45,12 +45,11 @@ class TitleState extends MusicBeatState
 
 	function initSprites()
 	{
-		var bg:FlxSprite = new FlxSprite();
-
 		// Fixes going to TitleState after another state used this image (destroyed bitmap crash)
 		FlxG.bitmap.remove(Paths.currentTrackedAssets['images/veradeBG.png']);
 		Paths.currentTrackedAssets.remove('images/veradeBG.png');
-
+		
+		var bg:FlxSprite = new FlxSprite();
 		final bmp:BitmapData = Paths.image('veradeBG', ClientPrefs.data.lowQuality).bitmap; // Separate var just to avoid applying the filter on this
 		if (!ClientPrefs.data.lowQuality)
 		{
@@ -76,8 +75,8 @@ class TitleState extends MusicBeatState
 		}
 
 		// Since they're the same frame length, we can reuse the same array and save some mem and some typing	
-		var leftBopAnim:Array<Int> = CoolUtil.numberArray(14);
-		var rightBopAnim:Array<Int> = CoolUtil.numberArray(30, 15);
+		final leftBopAnim:Array<Int> = CoolUtil.numberArray(14);
+		final rightBopAnim:Array<Int> = CoolUtil.numberArray(30, 15);
 
 		var blueyBop:FlxSprite = new FlxSprite(385, 405);
 		blueyBop.frames = Paths.getSparrowAtlas('titlescreen/chars/blfi');
@@ -115,7 +114,6 @@ class TitleState extends MusicBeatState
 		for (s in chars) add(s);
 		leftBopAnim.resize(0);
 		rightBopAnim.resize(0);
-
 		add(logo);
 
 		titleText = new FlxSprite();
@@ -272,6 +270,7 @@ class TitleState extends MusicBeatState
 
 		var hasWackyImage:Bool = curWacky[1].startsWith(":png:") || (curWacky.length > 2 && curWacky[2].startsWith(":png:"));
 		var secondWacky:Bool = hasWackyImage && !curWacky[1].startsWith(":png:");
+		var centeredWacky:Bool = !secondWacky && hasWackyImage;
 
 		switch (curBeat)
 		{
@@ -296,6 +295,7 @@ class TitleState extends MusicBeatState
 			case 9: createCoolText(['FNF Original feito pela galera na'], -20);
 			case 10: credGroup.visible = true;
 
+			// Man imma kms
 			case 11:
 				deleteCoolText();
 
@@ -303,20 +303,23 @@ class TitleState extends MusicBeatState
 				{
 					final imgStr:String = curWacky[secondWacky ? 2 : 1].substr(5);
 					var wackyImage:FlxSprite = createCoolSprite(0, 0, imgStr, Paths.fileExists('images/$imgStr.xml', TEXT));
-					wackyImage.scale.set(0.35, 0.35); wackyImage.updateHitbox();
-					wackyImage.screenCenter();
-					if (secondWacky) wackyImage.y = (FlxG.height - wackyImage.height);
-					wackyImage.y -= 90;
+					wackyImage.setGraphicSize(0, FlxG.height / 3.25); wackyImage.updateHitbox();
+					wackyImage.screenCenter().y += 25;
+					if (secondWacky) wackyImage.y = (FlxG.height - wackyImage.height) - 20;
 				}
 
-				createCoolText([curWacky[0]]);
+				createCoolText([curWacky[0]], centeredWacky ? -20 : 0);
 				credGroup.visible = !secondWacky;
 			case 12:
-				if (!secondWacky) deleteCoolText(true);
+				final theWacky:String = centeredWacky ? (curWacky[2] ?? "...isso aí, eu acho..") : curWacky[1];
 
-				var theWacky:String = (!secondWacky && hasWackyImage) ? (curWacky[2] ?? "...isso aí, eu acho..") : curWacky[1];
-				addMoreText(theWacky);
-				credGroup.visible = secondWacky;
+				final wackyImage:FlxSprite = !hasWackyImage ? null : credGroup.members[credGroup.length - 1];
+				addMoreText(theWacky, centeredWacky ? wackyImage.height : 0);
+				if (secondWacky)
+				{
+					wackyImage.y = (textGroup.members[textGroup.length - 1].y + textGroup.members[textGroup.length - 1].height) + 20;
+					credGroup.visible = true;
+				}
 			case 13:
 				deleteCoolText();
 
