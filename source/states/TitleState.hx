@@ -29,7 +29,7 @@ class TitleState extends MusicBeatState
 	override function create()
 	{
 		FlxG.mouse.visible = false;
-		#if DISCORD_ALLOWED DiscordClient.changePresence("Watching the Title Screen", null, true); #end
+		#if DISCORD_ALLOWED DiscordClient.changePresence("Watching the Title Screen", null, null, true); #end
 		super.create();
 
 		initSprites();

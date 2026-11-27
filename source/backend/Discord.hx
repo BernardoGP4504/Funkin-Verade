@@ -38,7 +38,6 @@ class DiscordClient
 	public dynamic static function shutdown()
 	{
 		isInitialized = false;
-		__thread = null;
 		Discord.Shutdown();
 	}
 	
@@ -47,7 +46,7 @@ class DiscordClient
 		final user = cast (request[0].username, String);
 		final discriminator = cast (request[0].discriminator, String);
 
-		var message = '(Discord) Connected to User ';
+		var message = 'Discord: Connected to User ';
 		if (discriminator != '0') //Old discriminators
 			message += '($user#$discriminator)';
 		else //New Discord IDs/Discriminator system
@@ -69,35 +68,35 @@ class DiscordClient
 
 	public static function initialize()
 	{
+		if (isInitialized)
+		{
+			trace("Discord: Already Initialized, ignoring this call...");
+			return;
+		}
+
 		var discordHandlers:DiscordEventHandlers = DiscordEventHandlers.create();
 		discordHandlers.ready = cpp.Function.fromStaticFunction(onReady);
 		discordHandlers.disconnected = cpp.Function.fromStaticFunction(onDisconnected);
 		discordHandlers.errored = cpp.Function.fromStaticFunction(onError);
+
 		Discord.Initialize(clientID, cpp.RawPointer.addressOf(discordHandlers), 1, null);
+		trace("Discord: Client initialized");
 
-		if(!isInitialized) trace("Discord Client initialized");
-
-		if (__thread == null)
-		{
-			__thread = Thread.create(() ->
-			{
-				// Wait 1 second until the next loop...
-				FlxTimer.loop(1, (_) -> 
-				{
-					if (!isInitialized) return;
-
-					#if DISCORD_DISABLE_IO_THREAD Discord.UpdateConnection(); #end
-					Discord.RunCallbacks();
-				}, 0);
-			});
-		}
 		isInitialized = true;
+		__thread ??= Thread.create(() ->
+		{
+			while (isInitialized)
+			{
+				#if DISCORD_DISABLE_IO_THREAD Discord.UpdateConnection(); #end
+				Discord.RunCallbacks();
+				Sys.sleep(1);
+			}
+		});
 	}
 
 	public static function changePresence(details:String = 'In the Menus', ?state:String, ?smallImageKey:String, ?hasStartTimestamp:Bool, ?endTimestamp:Float, largeImageKey:String = 'icon')
 	{
-		var startTimestamp:Float = 0;
-		if (hasStartTimestamp) startTimestamp = Date.now().getTime();
+		final startTimestamp:Float = !hasStartTimestamp ? 0 : Date.now().getTime();
 		if (endTimestamp > 0) endTimestamp = startTimestamp + endTimestamp;
 
 		presence.state = state;
