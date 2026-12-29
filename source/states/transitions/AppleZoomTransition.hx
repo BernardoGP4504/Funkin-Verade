@@ -62,7 +62,7 @@ class AppleZoomTransition extends flixel.FlxSubState
 		doTransition();
 	}
 
-	function doTransition()
+	inline function doTransition()
 	{
 		trans.animation.play('trans', true, transIn);
 		trans.animation.onFinish.addOnce((_) -> 

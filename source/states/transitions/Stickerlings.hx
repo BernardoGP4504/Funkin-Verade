@@ -29,7 +29,7 @@ class Stickerlings extends flixel.FlxSubState
 
 	var transIn:Bool = false;
 	static var lastStickers:Array<FlxSprite> = [];
-	static var lastTimings:Array<Float> = [];
+	static var lastTimings:Array<FlxTimer> = [];
 	var possibleSounds:Array<openfl.media.Sound> = [];
 
 	public function new(data:TransitionData, transIn:Bool)
@@ -77,13 +77,15 @@ class Stickerlings extends flixel.FlxSubState
 	override function create()
 	{
 		super.create();
+		FlxG.signals.preGameReset.add(() -> for (t in 0...lastTimings.length)
+			lastTimings.pop()?.destroy()); // Uma limpeza é boa
 
 		if (transIn)
 		{
 			for (i=>s in lastStickers)
 			{
 				add(s); s.revive();
-				FlxTimer.wait(lastTimings[i], () -> 
+				lastTimings[i].start(lastTimings[i].time, (_) -> 
 				{
 					s.visible = false;
 					FlxG.sound.play(FlxG.random.getObject(possibleSounds));
@@ -123,33 +125,45 @@ class Stickerlings extends flixel.FlxSubState
 		lastSticker.scrollFactor.set();
 		add(lastSticker);
 
-		// I'm basing myself on vslice's code 
-		// Wtf is these nested timers
+		final stickerBs:(FlxSprite, FlxTimer, Int)->Void = (sticker, stickerTimer, i) -> 
+		{
+			sticker.visible = true;
+			FlxG.sound.play(FlxG.random.getObject(possibleSounds));
+
+			final lastie:Bool = i == members.length - 1;
+			final frameTimer:Int = lastie ? 2 : FlxG.random.int(0, 2);
+			final lastTime:Float = stickerTimer.time;
+			stickerTimer.start((1 / 24) * frameTimer, (tmr) -> 
+			{
+				final scale:Float = FlxG.random.float(0.97, 1.02);
+				sticker.scale.set(scale, scale);
+				tmr.time = lastTime; // Pra transição in funcionar certo
+
+				if (!lastie) return;
+				closeCallback();
+			});
+		};
+
+		// Isso foi baseado em código da vslice, e o motivo de tanta bagunça é que
+		// tentei meu melhor pra otimizar isso de forma que invés de timers nestados eu reuso existentes
 		for (i=>s in members)
 		{
 			final sticker:FlxSprite = cast s;
 			lastStickers.push(sticker);
 
-			lastTimings.push(FlxMath.remapToRange(i, 0, members.length, 0, __data.duration - 0.1));
-			FlxTimer.wait(lastTimings[lastTimings.length - 1], () -> 
+			final stickerAction:FlxTimer->Void = (timer) -> stickerBs(sticker, timer, i);
+			final stickerTimer:FlxTimer = i < lastTimings.length ? lastTimings[i] : new FlxTimer();
+
+			stickerTimer.start(FlxMath.remapToRange(i, 0, members.length, 0, __data.duration - 0.1), stickerAction);
+			if (!lastTimings.contains(stickerTimer))
 			{
-				sticker.visible = true;
-				FlxG.sound.play(FlxG.random.getObject(possibleSounds));
-
-				final lastie:Bool = i == (members.length - 1);
-				final frameTimer:Int = lastie ? 2 : FlxG.random.int(0, 2);
-				FlxTimer.wait((1 / 24) * frameTimer, () -> 
-				{
-					final scale:Float = FlxG.random.float(0.97, 1.02);
-					sticker.scale.set(scale, scale);
-
-					if (!lastie) return;
-					closeCallback();
-				});
-			});
+				lastTimings.push(stickerTimer);
+				trace('first add timer $i');
+			}
 		}
 
-		// BruhOliverLOL passou aq >:) //
+		// BruhOliverLOL passou aq >:)
+		// Entrosa não oliver - BerGP
 	}
 
 	override function destroy()
@@ -158,7 +172,6 @@ class Stickerlings extends flixel.FlxSubState
 		if (transIn)
 		{
 			lastStickers.resize(0);
-			lastTimings.resize(0);
 			
 			super.destroy();
 			return;
