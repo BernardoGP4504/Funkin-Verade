@@ -70,7 +70,7 @@ class Stickerlings extends flixel.FlxSubState
 			possibleSounds.push(Paths.sound(soundName));
 		}
 
-		for (s in stickerPack.stickers) Paths.avoidDumping(Paths.getPath('images/$s.png', IMAGE));
+		for (s in stickerPack.stickers) Paths.avoidDumping('images/$s.png');
 		super();
 	}	
 

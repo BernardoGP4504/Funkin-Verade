@@ -26,7 +26,7 @@ class Paths
 		dumpExclusions.push(key);
 	}
 
-	public static var dumpExclusions:Array<String> = ['assets/shared/images/alphabet.png', 'assets/shared/music/freakyMenu.$SOUND_EXT', 'assets/shared/sounds/scrollMenu.$SOUND_EXT', 'assets/shared/sounds/confirmMenu.$SOUND_EXT', 'assets/shared/sounds/cancelMenu.$SOUND_EXT', 'assets/shared/sounds/confirmMenu.$SOUND_EXT', 'assets/shared/images/transitions/appleTrans.png'];
+	public static var dumpExclusions:Array<String> = ['images/alphabet.png', 'assets/shared/music/freakyMenu.$SOUND_EXT', 'assets/shared/sounds/scrollMenu.$SOUND_EXT', 'assets/shared/sounds/confirmMenu.$SOUND_EXT', 'assets/shared/sounds/cancelMenu.$SOUND_EXT', 'assets/shared/sounds/confirmMenu.$SOUND_EXT', 'images/transitions/appleTrans.png'];
 	// haya I love you for the base cache dump I took to the max
 	public static function clearUnusedMemory()
 	{
