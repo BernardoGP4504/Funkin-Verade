@@ -38,6 +38,11 @@ local function tagFromNumV1(v1)
 end
 
 function onCreate()
+	if hideHud then
+		close()
+		return
+	end
+
 	runHaxeCode([[
 		import Reflect;
 		import objects.HealthIcon;
