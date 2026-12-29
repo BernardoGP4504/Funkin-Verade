@@ -72,8 +72,6 @@ class GalleryState extends MusicBeatState
 
 	inline function playMenuSong()
 	{
-		Paths.avoidDumping(Paths.getSharedPath('music/galleryMenu.${Paths.SOUND_EXT}')); // Incase you come back here
-
 		FlxG.sound.playMusic(Paths.music('galleryMenu'), alreadyIntrodid ? 0.7 : 0);
 		if (!alreadyIntrodid) FlxG.sound.music.fadeIn(4, 0, 0.7);
 		Conductor.bpm = 118;
@@ -83,6 +81,8 @@ class GalleryState extends MusicBeatState
 	override function create()
 	{
 		FlxG.mouse.visible = false;
+		Paths.clearUnusedMemory();
+
 		playMenuSong();
 		backend.Achievements.unlock("sillyDoodles");
 		super.create();

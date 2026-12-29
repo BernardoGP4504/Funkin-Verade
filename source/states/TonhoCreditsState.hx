@@ -152,8 +152,6 @@ class TonhoCreditsState extends MusicBeatState
 
 	inline function playMenuSong()
 	{
-		Paths.avoidDumping(Paths.getSharedPath('music/creditsMenu.${Paths.SOUND_EXT}')); // Incase you come back here
-
 		FlxG.sound.playMusic(Paths.music('creditsMenu'), alreadyIntrodid ? 0.7 : 0);
 		if (!alreadyIntrodid) FlxG.sound.music.fadeIn(4, 0, 0.7);
 		Conductor.bpm = 100;
@@ -163,6 +161,8 @@ class TonhoCreditsState extends MusicBeatState
 	override function create()
 	{
 		FlxG.mouse.visible = true;
+		Paths.clearUnusedMemory();
+
 		#if DISCORD_ALLOWED DiscordClient.changePresence("Checking the Team", "Credits Menu"); #end
 		playMenuSong();
 		super.create();
