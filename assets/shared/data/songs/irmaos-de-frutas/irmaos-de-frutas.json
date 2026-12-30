@@ -1083,8 +1083,8 @@
 			"sectionBeats": 4,
 			"gfSection": false,
 			"altAnim": false,
-			"bpm": 150,
-			"changeBPM": false,
+			"bpm": 180,
+			"changeBPM": true,
 			"mustHitSection": false
 		},
 		{
@@ -1096,7 +1096,7 @@
 			"gfSection": false,
 			"altAnim": false,
 			"bpm": 180,
-			"changeBPM": true,
+			"changeBPM": false,
 			"mustHitSection": false
 		},
 		{
